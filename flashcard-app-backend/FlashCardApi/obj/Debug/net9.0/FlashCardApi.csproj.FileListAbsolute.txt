@@ -250,3 +250,4 @@ C:\Users\maria\Desktop\Sidprojekt\flashcard-game\flashcard-app-backend\FlashCard
 C:\Users\maria\Desktop\Sidprojekt\flashcard-game\flashcard-app-backend\FlashCardApi\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 C:\Users\maria\Desktop\Sidprojekt\flashcard-game\flashcard-app-backend\FlashCardApi\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 C:\Users\maria\Desktop\Sidprojekt\flashcard-game\flashcard-app-backend\FlashCardApi\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\maria\Desktop\Sidprojekt\flashcard-game\flashcard-app-backend\flashcardapi\obj\Debug\net9.0\FlashCardApi.sourcelink.json

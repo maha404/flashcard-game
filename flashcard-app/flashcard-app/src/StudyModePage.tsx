@@ -11,12 +11,12 @@ import ShuffleIcon from './assets/images/icon-shuffle.svg';
 import Select from './Components/Select';
 import Flashcard from './Components/Flashcard';
 import StatsCard from './Components/StatsCard';
-import Tabs from './Components/Tabs';
 import TotalCardsIcon from './assets/images/icon-stats-total.svg';
 import MasteredCardIcon from './assets/images/icon-stats-mastered.svg';
 import InProgressIcon from './assets/images/icon-stats-in-progress.svg';
 import NotStartedIcon from './assets/images/icon-stats-not-started.svg';
-import Logo from './assets/images/logo-large.svg';
+import NavBar from './Components/NavBar';
+
 
 interface Flashcard {
   id: number;
@@ -159,15 +159,22 @@ function StudyModePage() {
       });
   };
 
+  const handleIKnow = () => {
+    const cardId = card.id;
+    axios.put(`http://localhost:5088/api/FlashCard/incrementKnownCount/${cardId}`)
+      .then(response => {
+        console.log(`Card ${cardId} marked as mastered.`);
+        handleNext();
+      })
+      .catch(error => {
+        console.error("There was an error marking the card as mastered!", error);
+      });
+  };
+
   return (
     <>
     
-        <div className='navigation-bar'>
-          <div>
-            <img src={Logo} alt="" />
-          </div>
-          <Tabs />
-        </div>
+        <NavBar />
   
       <div className='main-container'>
         <div className='flashcard-container'>
@@ -186,7 +193,7 @@ function StudyModePage() {
           </div>
 
           <div>
-            <Button variant='secondary-button' text='Shuffle' iconStart={<img src={ShuffleIcon} alt="Shuffle"/>}/>
+            <Button variant='secondary-button' text='Shuffle' iconStart={<img src={ShuffleIcon} alt="Shuffle"/>} onClick={handleShuffle}/>
           </div>
         </div>
         
@@ -194,7 +201,7 @@ function StudyModePage() {
             <Flashcard card={card} showAnswer={showAnswer} setShowAnswer={setShowAnswer} />
             
             <div className='flashcard-button-container'>
-              <Button variant="primary-button" text='I Know This' iconStart={<img src={ButtonIcon} alt="check icon" />}/>
+              <Button variant="primary-button" text='I Know This' iconStart={<img src={ButtonIcon} alt="check icon" />} onClick={handleIKnow}/>
               <Button variant="secondary-button" text='Reset Progress' iconStart={<img src={ButtonIcon2} alt="icon"/>}/>
             </div>
           </div>

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "tUOIINtnywQ=",
+  "dgSpecHash": "9YfT+YARppc=",
   "success": true,
-  "projectFilePath": "C:\\Users\\maria\\Desktop\\Sidprojekt\\flashcard-game\\flashcard-app-backend\\FlashCardApi\\FlashCardApi.csproj",
+  "projectFilePath": "C:\\Users\\maria\\Desktop\\Sidprojekt\\flashcard-game\\flashcard-app-backend\\flashcardAPI\\FlashCardApi.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\maria\\.nuget\\packages\\humanizer\\2.14.1\\humanizer.2.14.1.nupkg.sha512",
     "C:\\Users\\maria\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",

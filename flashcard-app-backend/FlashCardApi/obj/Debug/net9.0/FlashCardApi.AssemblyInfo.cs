@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FlashCardApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+09bf4655d9e284fbf12d741239ab9080f402f76b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3afbfc60b0c492a4d2526f87b398626543b4a78f")]
 [assembly: System.Reflection.AssemblyProductAttribute("FlashCardApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FlashCardApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -29,7 +29,7 @@ export default function Flashcard(props: props) {
                 <img className="start-icon-left" src={star2} alt="" />
 
               <div>
-                <p>0/5</p>
+                <p>{props.card.knownCount}/5</p>
               </div>
 
             </div>

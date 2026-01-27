@@ -171,10 +171,74 @@ function StudyModePage() {
       });
   };
 
+  const handleReset = () => {
+    const cardId = card.id;
+    axios.put(`http://localhost:5088/api/FlashCard/resetKnownCount/${cardId}`)
+      .then(response => {
+        console.log(`Card ${cardId} progress reset.`);
+        update();
+      })
+      .catch(error => {
+        console.error("There was an error resetting the card progress!", error);
+      });
+  }
+
+
+  const update = () => {
+    axios.get("http://localhost:5088/api/FlashCard")
+      .then(response => {
+        setFlashcards(response.data);
+      })
+      .catch(error => {
+        console.error("There was an error fetching the flashcards!", error);
+      });
+    
+      axios.get("http://localhost:5088/api/FlashCard/selectedCategories")
+      .then(response => {
+        setFlashcardSelect(response.data);
+      })
+      .catch(error => {
+        console.error("There was an error fetching the flashcard count!", error);
+      });
+
+      axios.get("http://localhost:5088/api/FlashCard/totalCount")
+      .then(response => {
+        setTotalCount(response.data);
+      })
+      .catch(error => {
+        console.error("There was an error fetching the total flashcard count!", error);
+      });
+
+      axios.get("http://localhost:5088/api/FlashCard/masterdCount")
+      .then(response => {
+        setMasterdCount(response.data);
+      })
+      .catch(error => {
+        console.error("There was an error fetching the masterd flashcard count!", error);
+      });
+
+      axios.get("http://localhost:5088/api/FlashCard/inProgressCount")
+      .then(response => {
+        setInProgressCount(response.data);
+      })
+      .catch(error => {
+        console.error("There was an error fetching the in progress flashcard count!", error);
+      });
+
+      axios.get("http://localhost:5088/api/FlashCard/notStartedCount")
+      .then(response => {
+        setNotStartedCount(response.data);
+      })
+      .catch(error => {
+        console.error("There was an error fetching the not started flashcard count!", error);
+      });
+  }
+ 
+
   return (
     <>
     
-        <NavBar />
+      <NavBar />
   
       <div className='main-container'>
         <div className='flashcard-container'>
@@ -202,7 +266,7 @@ function StudyModePage() {
             
             <div className='flashcard-button-container'>
               <Button variant="primary-button" text='I Know This' iconStart={<img src={ButtonIcon} alt="check icon" />} onClick={handleIKnow}/>
-              <Button variant="secondary-button" text='Reset Progress' iconStart={<img src={ButtonIcon2} alt="icon"/>}/>
+              <Button variant="secondary-button" text='Reset Progress' iconStart={<img src={ButtonIcon2} alt="icon"/> } onClick={handleReset}/>
             </div>
           </div>
         

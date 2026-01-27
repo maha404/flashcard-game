@@ -203,6 +203,37 @@ public class FlashCardController : ControllerBase
         return NoContent();
     }
 
+    [HttpPut("resetKnownCount/{id}")]
+    public async Task<IActionResult> ResetKnownCount(int id)
+    {
+        var flashCard = await _context.FlashCards.FindAsync(id);
+        if (flashCard == null)
+        {
+            return NotFound();
+        }
+
+        flashCard.KnownCount = 0;
+        _context.Entry(flashCard).State = EntityState.Modified;
+
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!FlashCardExists(id))
+            {
+                return NotFound();
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        return NoContent();
+    }
+
     // DELETE: api/FlashCard/5
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteFlashCard(int id)
